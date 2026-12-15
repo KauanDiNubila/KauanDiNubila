@@ -14,7 +14,7 @@ Desenvolvedor back-end com foco em Java e Spring Boot, cursando Análise e Desen
 
 Meu foco está no desenvolvimento de sistemas bem estruturados, com atenção a arquitetura, segurança, integração entre serviços e qualidade de código. Nos meus projetos, tenho explorado tanto arquiteturas modulares quanto microserviços, além de tecnologias como mensageria, comunicação em tempo real e cloud.
 
-- **Dois produtos full-stack próprios em produção**: um em monólito modular e outro em microsserviços, com mensageria, circuit breaker, rate limiting e observabilidade.
+- **Três produtos full-stack próprios em produção**: em monólito modular, em microsserviços e em arquitetura hexagonal, com mensageria, circuit breaker, rate limiting e observabilidade.
 - Experiência prática com desenvolvimento e operação de aplicações, incluindo Docker, CI/CD, testes automatizados, TLS e implementação de camadas de segurança com JWT, rotação de refresh tokens, RBAC e CSP.
 - Português nativo, inglês avançado.
 
@@ -75,6 +75,35 @@ SaaS para escritórios de advocacia em 9 microsserviços, com IA e portal públi
 - Deploy na Oracle Cloud com HTTPS automático (Caddy e Let's Encrypt) e CI no GitHub Actions
 
 `Java 21` `Spring Boot 3` `Spring Cloud` `Kafka` `RabbitMQ` `Redis` `PostgreSQL` `Gemini` `Docker` `React`
+
+</details>
+
+### Lyra
+
+Diário alimentar para quem segue o plano de um nutricionista: o dia já abre preenchido e você registra só o que mudou.
+
+[Demo ao vivo](https://lyra.astra-app.dev) · [Código](https://github.com/KauanDiNubila/lyra)
+
+<details>
+<summary><b>Ver detalhes técnicos</b></summary>
+
+**O que é**
+
+- Plano alimentar com refeições, metas e substituições, que preenche o diário do dia
+- Alimentos da tabela TACO, busca por código de barras, marcas conhecidas e alimentos próprios
+- Medidas caseiras, resumo da semana e do mês e registro de peso
+- PWA instalável, com leitura sem internet e marcação que sincroniza depois
+
+**Como foi feito**
+
+- Monólito modular (alimentos, plano, diário, peso e identidade) com arquitetura hexagonal em cada módulo, e as regras cobradas por teste de arquitetura
+- Domínio em Java puro, com cobertura mínima de 90% no domínio e na aplicação
+- Testes de persistência com Testcontainers, APIs externas simuladas com WireMock e contrato OpenAPI conferido no CI
+- Login com Google e dados isolados por conta, com exportação e exclusão
+- Deploy na Oracle Cloud com Docker e Caddy, Postgres serverless no Neon e CI no GitHub Actions
+- Decisões de arquitetura registradas em ADRs
+
+`Java 25` `Spring Boot 4` `React` `TypeScript` `PostgreSQL` `Flyway` `Docker` `Neon`
 
 </details>
 
